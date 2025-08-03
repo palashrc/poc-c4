@@ -1,0 +1,24 @@
+@startuml
+!include <c4/C4_Container.puml>
+!include <office/Users/user.puml>
+!include <office/Users/mobile_user.puml>
+LAYOUT_WITH_LEGEND()
+
+title C4 Context Diagram
+
+Person(users, Users, "<$user> <$mobile_user>\n Web and Mobile Users of the System")
+System_Boundary(c1, "Internal System") {
+    Container(microservice1, "Microservice1", "Java, Spring MVC", "Microservice1")
+    Container(microservice2, "Microservice2", "Java, Spring MVC", "Microservice2")
+    ContainerDb(microservice1_db, "Microservice1 Database", "SQL DB", "Microservice1 Database")
+}
+System_Ext(external_system1, "External System1", "External system1")
+System_Ext(external_system2, "External System2", "External system2")
+
+Rel(users, microservice1, "Interacts", "HTTPS")
+Rel(microservice1, microservice2, "Interacts", "HTTP")
+Rel(microservice1, microservice1_db, "Store Data")
+Rel(microservice2, external_system1, "Interacts")
+Rel(microservice2, external_system2, "Interacts")
+
+@enduml

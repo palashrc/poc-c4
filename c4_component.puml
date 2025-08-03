@@ -1,0 +1,24 @@
+@startuml
+!include <c4/C4_Component.puml>
+!include <office/Users/user.puml>
+!include <office/Users/mobile_user.puml>
+LAYOUT_WITH_LEGEND()
+
+title C4 Component Diagram
+
+Person(users, Users, "<$user> <$mobile_user>\n Web and Mobile Users of the System")
+System_Boundary(c1, "Microservice1") {
+    Container(controller, "Controller", "Java, REST API", "Accept Request from the Users")
+    Container(service, "Service", "Java, Spring", "Process Business Logic")
+    Container(dao, "DAO", "Java, Spring JPA", "Perform CRUD Operations")
+}
+ContainerDb(microservice1_db, "Microservice1 Database", "SQL DB", "Microservice1 Database")
+Container(microservice2, "Microservice2", "Java, Spring MVC", "Microservice2")
+
+Rel(users, controller, "Interacts", "HTTPS")
+Rel(controller, service, "Interacts", "Method Calls")
+Rel(service, dao, "Interacts", "Method Calls")
+Rel(dao, microservice1_db, "DB Operations")
+Rel(service, microservice2, "API Call")
+
+@enduml
